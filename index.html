@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Портал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1a 100%);
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Звездный фон */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .logo-link img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #00d2ff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .logo-link img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .top-nav {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 1px solid #00d2ff;
+            background: rgba(0, 210, 255, 0.1);
+            color: #00d2ff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .nav-btn:hover {
+            background: #00d2ff;
+            color: #000;
+            box-shadow: 0 0 15px #00d2ff;
+        }
+
+        /* Сетка */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+            transition: 0.5s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            background: rgba(0, 210, 255, 0.1);
+            border-color: #00d2ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.2);
+        }
+
+        .card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #00d2ff;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        .card span {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        /* Скрытые секции */
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .show {
+            display: grid !important;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .back-btn {
+            grid-column: span 2;
+            margin-top: 15px;
+            color: #888;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .back-btn:hover { color: #00d2ff; }
+
+        /* Цвета для кнопок */
+        .youtube i { color: #ff0000; }
+        .telegram i { color: #0088cc; }
+        .tiktok i { color: #fff; text-shadow: 2px 2px #ff0050, -2px -2px #00f2ea; }
+        .music i { color: #1DB954; } /* Зеленый как Spotify */
+        .game i { color: #ffcc00; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-link">
+            <img src="https://via.placeholder.com/100/00d2ff/ffffff?text=ARTI" alt="Logo" onclick="showSection('main-menu')">
+        </div>
+        
+        <div class="top-nav">
+            <span class="nav-btn" onclick="showSection('projects-menu')">Проекты</span>
+            <span class="nav-btn" onclick="showSection('socials-menu')">Соцсети</span>
+        </div>
+    </header>
+
+    <div id="main-menu" class="container show">
+        <div class="card" onclick="showSection('projects-menu')">
+            <i class="fas fa-rocket"></i>
+            <span>Мои проекты</span>
+        </div>
+        <div class="card" onclick="showSection('socials-menu')">
+            <i class="fas fa-share-nodes"></i>
+            <span>Соцсети</span>
+        </div>
+        <div class="card" onclick="alert('В разработке...')">
+            <i class="fas fa-user-astronaut"></i>
+            <span>Обо мне</span>
+        </div>
+        <div class="card" onclick="alert('В разработке...')">
+            <i class="fas fa-envelope"></i>
+            <span>Связь</span>
+        </div>
+    </div>
+
+    <div id="projects-menu" class="container hidden">
+        <a href="https://t.me/MZK0Bot" target="_blank" class="card music">
+            <i class="fas fa-music"></i>
+            <span>Музыкальный бот</span>
+        </a>
+        <a href="https://t.me/game112bot/game11bo" target="_blank" class="card game">
+            <i class="fas fa-gamepad"></i>
+            <span>Мини игра</span>
+        </a>
+        <div class="back-btn" onclick="showSection('main-menu')">
+            <i class="fas fa-chevron-left"></i> Назад
+        </div>
+    </div>
+
+    <div id="socials-menu" class="container hidden">
+        <a href="https://t.me/ARTI46" target="_blank" class="card telegram">
+            <i class="fab fa-telegram-plane"></i>
+            <span>Telegram</span>
+        </a>
+        <a href="https://youtube.com/@arti_7778-y9b?si=b66YDxu8bJwCH7Jo" target="_blank" class="card youtube">
+            <i class="fab fa-youtube"></i>
+            <span>Основной YouTube</span>
+        </a>
+        <a href="https://youtube.com/channel/UC0rqcxOms5HuEADbMrU9vvA?si=H1XSATA2Qy8Faw7N" target="_blank" class="card youtube">
+            <i class="fab fa-youtube"></i>
+            <span>Второй YouTube</span>
+        </a>
+        <a href="https://www.tiktok.com/@arti_2008?_t=ZN-8ujZXv87rxG&_r=1" target="_blank" class="card tiktok">
+            <i class="fab fa-tiktok"></i>
+            <span>TikTok №1</span>
+        </a>
+        <a href="https://www.tiktok.com/@fake_5209?_t=ZN-8ujZu1lBTF9&_r" target="_blank" class="card tiktok">
+            <i class="fab fa-tiktok"></i>
+            <span>TikTok №2</span>
+        </a>
+        <div class="back-btn" onclick="showSection('main-menu')">
+            <i class="fas fa-chevron-left"></i> Назад
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Скрываем все контейнеры
+            const containers = document.querySelectorAll('.container');
+            containers.forEach(c => {
+                c.classList.remove('show');
+                setTimeout(() => { c.style.display = 'none'; }, 300);
+            });
+
+            // Показываем нужный
+            setTimeout(() => {
+                const active = document.getElementById(sectionId);
+                active.style.display = 'grid';
+                setTimeout(() => { active.classList.add('show'); }, 50);
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
